@@ -6,7 +6,7 @@ Each row provides a U.S. patent grant ID, recorded application year, paper-sampl
 
 ## Contact
 
-Please contact Hui-Ching Chuang ([huichingc@gmail.com](mailto:huichingc@gmail.com)) or John P. Walsh ([johnpyne.walsh@polimi.it](mailto:johnpyne.walsh@polimi.it)) if you have questions about the data.
+Please contact John P. Walsh ([johnpyne.walsh@polimi.it](mailto:johnpyne.walsh@polimi.it)) or Hui-Ching Chuang ([huichingc@gmail.com](mailto:huichingc@gmail.com)) if you have questions about the data.
 
 ## Download
 
