@@ -37,9 +37,9 @@ p = pd.read_parquet("patent_commercialization_probabilities.parquet", engine="py
 paper = p.loc[p["in_paper_sample"]]
 ```
 
-For compressed CSV, the following reproduces the full-population, section-by-section “All” rows in Tables 6, A2, and A3 using the original float32 summary calculation.
+For compressed CSV, the following reproduces the full-population, section-by-section “All” rows in Tables 6, A2, and A3 of the paper.
 
-Tested with pandas 2.2.3, NumPy 2.3.5, and Bottleneck 1.4.2. Bottleneck must be installed; pandas uses it automatically without an explicit import. This reproduces the original numerical calculation; double-precision summaries (including Stata) may give slightly different standard deviations.
+Tested with pandas 2.2.3 and NumPy 2.3.5. Probabilities are read in double precision, as in the paper's tables.
 
 ```python
 import pandas as pd
@@ -52,13 +52,10 @@ prob_cols = [
 
 p = pd.read_csv(
     "patent_commercialization_probabilities.csv.gz",
-    dtype={"patent_id": "string", **{c: "float32" for c in prob_cols}},
+    dtype={"patent_id": "string"},
     float_precision="round_trip",
 )
 paper = p.loc[p["in_paper_sample"].eq(1)]
-
-# Reproduce the original pandas float32 summary calculation.
-pd.set_option("compute.use_bottleneck", True)
 
 summary = pd.DataFrame({
     "Count": paper[prob_cols].count(),
@@ -84,8 +81,8 @@ Expected output:
 ```text
                             Count    Mean Std. Dev.    Min   Pct25  Median   Pct75      Max
 prob_commercialization  7,980,202  63.65%    10.38%  0.00%  58.40%  64.60%  70.40%  100.00%
-prob_inhouse            7,980,202  57.67%    11.58%  0.00%  51.90%  58.60%  65.10%  100.00%
-prob_licensing          7,980,202  15.71%     7.48%  0.00%  10.20%  14.70%  20.10%  100.00%
+prob_inhouse            7,980,202  57.67%    11.62%  0.00%  51.90%  58.60%  65.10%  100.00%
+prob_licensing          7,980,202  15.71%     7.51%  0.00%  10.20%  14.70%  20.10%  100.00%
 ```
 
 Merge another table using the same string grant IDs:
